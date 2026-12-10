@@ -59,6 +59,25 @@ def _holiday_year(year: int, region: HolidayRegion | None) -> tuple:
         language="en_AU",
         expand=False,
     )
+    if region == "QLD" and "Brisbane" in getattr(calendar, "subdivisions", ()):
+        # python-holidays >= 0.110 moved The Royal Queensland Show to the
+        # Brisbane subdivision; keep it in QLD so users can opt in via overrides.
+        brisbane = holidays.country_holidays(
+            "AU",
+            subdiv="Brisbane",
+            years=year,
+            observed=True,
+            categories=PUBLIC,
+            language="en_AU",
+            expand=False,
+        )
+        for holiday_date, name in brisbane.items():
+            if "Royal Queensland Show" in name and "Royal Queensland Show" not in calendar.get(
+                holiday_date, ""
+            ):
+                calendar[holiday_date] = next(
+                    part for part in name.split("; ") if "Royal Queensland Show" in part
+                )
     return tuple(sorted(calendar.items()))
 
 
