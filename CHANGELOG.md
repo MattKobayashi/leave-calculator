@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.12](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.11...v2.0.12) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency fastapi to v0.166.0 ([#569](https://github.com/MattKobayashi/leave-calculator/issues/569)) ([3a39061](https://github.com/MattKobayashi/leave-calculator/commit/3a390613aec1085177b96d513bac766758d77621))
+* **holidays:** keep Brisbane Show Day opt-in in QLD with holidays v0.110 ([#572](https://github.com/MattKobayashi/leave-calculator/issues/572)) ([9ec1b99](https://github.com/MattKobayashi/leave-calculator/commit/9ec1b991c0ed638a098877e6dd7c4f52f94868ed))
+
 ## [2.0.11](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.10...v2.0.11) (2026-12-06)
 
 
