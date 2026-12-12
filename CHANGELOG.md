@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.14](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.13...v2.0.14) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency fastapi to v0.168.0 ([#580](https://github.com/MattKobayashi/leave-calculator/issues/580)) ([c166629](https://github.com/MattKobayashi/leave-calculator/commit/c1666292fcee36e5b880e1b21979c565dc449c79))
+
 ## [2.0.13](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.12...v2.0.13) (2026-12-11)
 
 
