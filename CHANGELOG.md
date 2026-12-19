@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.16](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.15...v2.0.16) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency fastapi to v0.168.2 ([#589](https://github.com/MattKobayashi/leave-calculator/issues/589)) ([237ff8e](https://github.com/MattKobayashi/leave-calculator/commit/237ff8e289f33b391ad570940dae0313f6b1363c))
+* **deps:** update dependency fastapi to v0.168.3 ([#594](https://github.com/MattKobayashi/leave-calculator/issues/594)) ([448c671](https://github.com/MattKobayashi/leave-calculator/commit/448c67127b0af20b8bfb8c1dc4249a5852a5f2a4))
+* **deps:** update dependency python-multipart to v0.0.36 ([#590](https://github.com/MattKobayashi/leave-calculator/issues/590)) ([efe1c95](https://github.com/MattKobayashi/leave-calculator/commit/efe1c95831b03213c2cd86732e4c324f8be82e7a))
+* **deps:** update dependency python-multipart to v0.0.37 ([#595](https://github.com/MattKobayashi/leave-calculator/issues/595)) ([b949f39](https://github.com/MattKobayashi/leave-calculator/commit/b949f396d567c3812750dd04209d921e0fb7c60d))
+
 ## [2.0.15](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.14...v2.0.15) (2026-12-15)
 
 
