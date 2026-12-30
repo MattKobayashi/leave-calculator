@@ -22,7 +22,7 @@
 ## Calculation and compatibility contracts
 
 - Dates are strict, inclusive `YYYY-MM-DD` calendar dates. Use Python dates/ordinals and the existing UTC day-number helpers, not local-time arithmetic. Weekdays are Monday = 0 through Sunday = 6, unlike JavaScript's default numbering.
-- Accrual deliberately uses a fixed **365-day divisor**, including leap years, and **7.6 hours/day**. Exclusions affect deductions, not accrual; calculate the balance before rounding for output.
+- Accrual is pro rata per calendar year (**366-day divisor** in leap years, **365-day divisor** in common years) using Gregorian leap-year rules (`calendar.isleap`), and **7.6 hours/day**. Exclusions affect deductions, not accrual; calculate the balance before rounding for output.
 - Clip leave to the calculation window and deduct each date once. Overlaps belong to the **first saved entry**; UI sorting/filtering must not reorder the underlying plan or change calculation/export scope. Response breakdowns map back to entries by request order.
 - New plans/API requests default to `excluded_weekdays: [5, 6]`, but legacy imports missing that field deliberately normalize to `[]` (calendar-day counting). `is_range` is compatibility metadata; actual start/end dates determine the range.
 - Holiday overrides only select/deselect dates in the returned calendar; use `additional_excluded_dates` for custom dates, even when public holidays are disabled. Exclusion-reason precedence is weekday, then public holiday, then custom date, with no double counting.

@@ -1,5 +1,6 @@
 """Validated inputs and date-only leave calculations, independent of the web UI."""
 
+import calendar
 import math
 import re
 from datetime import date, datetime
@@ -86,10 +87,20 @@ class LeaveCalculator:
 
     @staticmethod
     def calculate_entitled_leave(
-        annual_entitlement: float, days_in_period: int
+        annual_entitlement: float, start_date: date, end_date: date
     ) -> float:
-        # Retain the original calculator's fixed 365-day accrual convention.
-        return annual_entitlement * days_in_period / 365
+        """Accrue leave pro rata per calendar year (366 days in leap years)."""
+        common_days = 0
+        leap_days = 0
+        for year in range(start_date.year, end_date.year + 1):
+            year_start = max(start_date, date(year, 1, 1))
+            year_end = min(end_date, date(year, 12, 31))
+            days = (year_end - year_start).days + 1
+            if calendar.isleap(year):
+                leap_days += days
+            else:
+                common_days += days
+        return annual_entitlement * (common_days / 365 + leap_days / 366)
 
     @staticmethod
     def calculate_leave_balance(entitled_leave: float, leave_taken: float) -> float:
@@ -264,7 +275,7 @@ class LeaveCalculator:
 
         days_in_period = cls.calculate_days_in_period(start_date, end_date)
         entitled_leave = cls.calculate_entitled_leave(
-            annual_entitlement, days_in_period
+            annual_entitlement, start_date, end_date
         )
         breakdown = cls.calculate_leave_breakdown(
             leave_periods,

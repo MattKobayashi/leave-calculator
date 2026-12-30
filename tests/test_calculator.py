@@ -222,10 +222,68 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual(data["total_leave_taken"], 1)
         self.assertEqual(data["total_excluded_days"], 3)
 
-    def test_leap_year_keeps_original_365_day_accrual_convention(self):
+    def test_leap_year_accrues_full_entitlement_over_366_days(self):
         data = self.calculate(start_date="2024-01-01", end_date="2024-12-31")
         self.assertEqual(data["days_in_period"], 366)
-        self.assertEqual(data["entitled_leave_for_period"], 20.05)
+        self.assertEqual(data["entitled_leave_for_period"], 20)
+        self.assertEqual(data["balance"], 20)
+        self.assertEqual(data["balance_hours"], 152)
+
+    def test_leap_year_partial_and_cross_year_accrual(self):
+        leap_day = self.calculate(start_date="2024-02-29", end_date="2024-02-29")
+        self.assertEqual(leap_day["days_in_period"], 1)
+        self.assertEqual(leap_day["entitled_leave_for_period"], round(20 / 366, 2))
+        self.assertEqual(
+            LeaveCalculator.calculate_entitled_leave(
+                20, date(2024, 2, 29), date(2024, 2, 29)
+            ),
+            20 / 366,
+        )
+
+        # 31 days in 2023 (common) + 31 days in 2024 (leap).
+        cross_year = self.calculate(start_date="2023-12-01", end_date="2024-01-31")
+        expected = 20 * (31 / 365 + 31 / 366)
+        self.assertEqual(cross_year["days_in_period"], 62)
+        self.assertEqual(cross_year["entitled_leave_for_period"], round(expected, 2))
+        self.assertAlmostEqual(
+            LeaveCalculator.calculate_entitled_leave(
+                20, date(2023, 12, 1), date(2024, 1, 31)
+            ),
+            expected,
+        )
+
+        # Split at the year boundary matches the combined period.
+        part_one = LeaveCalculator.calculate_entitled_leave(
+            20, date(2023, 12, 1), date(2023, 12, 31)
+        )
+        part_two = LeaveCalculator.calculate_entitled_leave(
+            20, date(2024, 1, 1), date(2024, 1, 31)
+        )
+        self.assertAlmostEqual(part_one + part_two, expected)
+
+    def test_multi_year_and_century_leap_year_accrual(self):
+        two_years = self.calculate(start_date="2024-01-01", end_date="2025-12-31")
+        self.assertEqual(two_years["days_in_period"], 731)
+        self.assertEqual(two_years["entitled_leave_for_period"], 40)
+
+        # 1900 is not a leap year; 2000 is a leap year.
+        century_common = self.calculate(start_date="1900-01-01", end_date="1900-12-31")
+        self.assertEqual(century_common["days_in_period"], 365)
+        self.assertEqual(century_common["entitled_leave_for_period"], 20)
+
+        century_leap = self.calculate(start_date="2000-01-01", end_date="2000-12-31")
+        self.assertEqual(century_leap["days_in_period"], 366)
+        self.assertEqual(century_leap["entitled_leave_for_period"], 20)
+
+    def test_leave_taken_on_leap_day(self):
+        data = self.calculate(
+            [period("2024-02-29")],
+            start_date="2024-01-01",
+            end_date="2024-12-31",
+        )
+        self.assertEqual(data["total_leave_taken"], 1)
+        self.assertEqual(data["balance"], 19)
+        self.assertEqual(data["balance_hours"], 144.4)
 
     def test_date_range_flag_is_metadata_not_a_second_counting_rule(self):
         data = self.calculate([period("2026-07-13", "2026-07-15", is_range=False)])
