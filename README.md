@@ -66,7 +66,8 @@ This is a **local rules-based dataset, not a live government feed**. No API key,
 
 ```text
 Calendar days in period = end date − start date + 1
-Leave accrued           = annual entitlement × calendar days in period ÷ 365
+Leave accrued           = sum over each calendar year in the period of:
+                          annual entitlement × calendar days in that year ÷ (366 if leap year else 365)
 Leave deducted          = unique leave dates inside the period
                           − selected non-working weekdays
                           − selected public holidays
@@ -76,7 +77,7 @@ Available balance       = leave accrued − leave deducted
 
 Exclusions affect **leave deducted, not accrual**. A date with multiple exclusion reasons is removed only once. Overlapping dates are allocated to the first saved entry, independent of how the table is sorted; row deductions therefore sum to the overview deduction. Dates outside the calculation window are not deducted and are identified in the ledger.
 
-The original calculator’s fixed **365-day accrual convention** is retained, so a complete leap year accrues slightly more than the annual entitlement (20 days becomes 20.05). Displayed balances are rounded, but calculation uses unrounded accrued leave. The main result uses days when the absolute balance is at least one day, otherwise hours. Hours use **7.6 hours/day**.
+Accrual accounts for **leap years** on a per-calendar-year basis (366 days in leap years, 365 in common years), including Gregorian century rules (1900 has 365 days; 2000 has 366 days). A complete leap year or common year accrues exactly the annual entitlement (for example, 20 days), and multi-year spans sum each year’s contribution. Displayed balances are rounded, but calculation uses unrounded accrued leave. The main result uses days when the absolute balance is at least one day, otherwise hours. Hours use **7.6 hours/day**.
 
 This is a planning estimate, not payroll or legal advice. Opening/carry-over balances, unpaid leave, changing entitlements and part-day leave are not modelled. Confirm the official balance with your employer.
 
