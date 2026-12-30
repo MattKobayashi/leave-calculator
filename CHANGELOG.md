@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.19...v2.1.0) (2026-12-30)
+
+
+### Features
+
+* account for leap years in leave accrual ([#615](https://github.com/MattKobayashi/leave-calculator/issues/615)) ([2f0f970](https://github.com/MattKobayashi/leave-calculator/commit/2f0f97095ae45cb7d487d99da272e8d3b1516842))
+
+
+### Bug Fixes
+
+* **deps:** update dependency fastapi to v0.170.2 ([#611](https://github.com/MattKobayashi/leave-calculator/issues/611)) ([977d93d](https://github.com/MattKobayashi/leave-calculator/commit/977d93dec082152166f9668492ea3348883e869d))
+* **deps:** update dependency fastapi to v0.170.3 ([#613](https://github.com/MattKobayashi/leave-calculator/issues/613)) ([5b69a7a](https://github.com/MattKobayashi/leave-calculator/commit/5b69a7a7cdbe82d7cc3da347a75e665ebbe373b8))
+* **deps:** update dependency fastapi to v0.170.4 ([#614](https://github.com/MattKobayashi/leave-calculator/issues/614)) ([01db4e6](https://github.com/MattKobayashi/leave-calculator/commit/01db4e679fba79e12e978c87ef684424998b4e96))
+
 ## [2.0.19](https://github.com/MattKobayashi/leave-calculator/compare/v2.0.18...v2.0.19) (2026-12-28)
 
 
